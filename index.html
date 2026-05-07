@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoTasks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <h1>NeoTasks</h1>
+                <p id="dateDisplay"></p>
+            </div>
+            <div class="theme-toggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i> Dark Mode</div>
+            <div class="filter-group">
+                <button class="filter-btn active" onclick="setFilter('all', this)"><i
+                        class="fa-solid fa-layer-group"></i> All Tasks</button>
+                <button class="filter-btn" onclick="setFilter('pending', this)"><i class="fa-solid fa-clock"></i>
+                    Pending</button>
+                <button class="filter-btn" onclick="setFilter('completed', this)"><i
+                        class="fa-solid fa-circle-check"></i> Completed</button>
+            </div>
+        </aside>
+
+        <main class="main-content" id="mainScroll">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass" style="color: var(--sub-text);"></i>
+                <input type="text" id="searchInput" placeholder="Search your milestones..." oninput="Render()">
+            </div>
+            <div id="taskList"></div>
+        </main>
+        <div class="btn-add-float" onclick="openTaskModal()"><i class="fa-solid fa-plus"></i></div>
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-box" style="text-align: left;">
+            <h2 id="modalTitle" style="margin-bottom: 20px; font-weight: 800;">New Milestone</h2>
+            <div style="position: relative; margin-bottom: 15px;">
+                <input type="text" id="taskIn" class="form-control" placeholder="What needs to be done?">
+                <span id="errorMsg"
+                    style="color: var(--danger); font-size: 11px; font-weight: 800; display: none; margin-top: 5px;">
+                    <i class="fa-solid fa-circle-exclamation"></i> This task already exists!
+                </span>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                <div>
+                    <label
+                        style="font-size: 11px; font-weight: 800; color: var(--sub-text); margin-left: 5px;">PRIORITY</label>
+                    <select id="priorityIn" class="form-control">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size: 11px; font-weight: 800; color: var(--sub-text); margin-left: 5px;">DUE
+                        DATE</label>
+                    <input type="date" id="dateIn" class="form-control">
+                </div>
+            </div>
+            <button onclick="SaveTask()" class="btn-main">Save Milestone</button>
+            <button onclick="closeModals()"
+                style="width:100%; background:none; border:none; margin-top:15px; color:var(--sub-text); cursor:pointer; font-weight: 700;">Cancel</button>
+        </div>
+    </div>
+
+    <div class="modal" id="deleteModal">
+        <div class="modal-box">
+            <div style="color:var(--danger); font-size: 55px; margin-bottom: 15px;"><i
+                    class="fa-solid fa-circle-exclamation"></i></div>
+            <h2 style="margin-bottom: 10px; font-weight: 800;">Are you sure you want to remove this milestone?</h2>
+            <p style="color:var(--sub-text); margin-bottom: 25px; font-weight: 500;"> This action is permanent and
+                cannot be undone.</p>
+            <button id="confirmDelBtn" class="btn-main btn-danger">Yes, Delete It</button>
+            <button onclick="closeModals()"
+                style="background:none; border:none; margin-top:15px; color:var(--sub-text); cursor:pointer; width:100%; font-weight:700;">No,
+                Keep it</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
